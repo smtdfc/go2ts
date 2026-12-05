@@ -29,27 +29,27 @@ go2ts --split --out=dist ./...  # one file per package + index.ts
 
 ### Flags
 
-| Flag | Default | Description |
-|---|---|---|
-| `--out` | stdout | Output file, or directory with `--split` |
-| `--split` | false | Emit one `.ts` file per package plus `index.ts` |
-| `--exclude` | | Repeatable glob pattern to skip files |
-| `--include-unexported` | false | Include unexported declarations |
-| `--include-vars` | false | Emit package-level vars |
-| `--date-as` | `string` | `string` or `Date` for `time.Time` |
-| `--int64-as` | `number` | `number`, `string`, or `bigint` for 64-bit ints |
-| `--any-as` | `unknown` | `unknown` or `any` for `interface{}` |
-| `--optional-style` | `question` | `question`, `undefined`, or `null` |
-| `--export` | `true` | Emit `export` keywords |
-| `--readonly` | false | Mark all fields readonly |
-| `--watch` | false | Regenerate on file changes |
-| `--tag` | `json` | Struct tag to use for names |
-| `--enum-style` | `union` | `union`, `enum`, or `const-object` |
-| `--order` | `source` | `source` or `alphabetical` |
-| `--embed-style` | `flatten` | `flatten`, `extends`, or `intersection` |
-| `--field-case` | `original` | `original`, `lower`, `camel`, `pascal`, `snake` |
-| `--method-only` | `skip` | `skip` or `unknown` for method-only interfaces |
-| `--config` | | Explicit path to `go2ts.yaml` |
+| Flag                   | Default    | Description                                     |
+| ---------------------- | ---------- | ----------------------------------------------- |
+| `--out`                | stdout     | Output file, or directory with `--split`        |
+| `--split`              | false      | Emit one `.ts` file per package plus `index.ts` |
+| `--exclude`            |            | Repeatable glob pattern to skip files           |
+| `--include-unexported` | false      | Include unexported declarations                 |
+| `--include-vars`       | false      | Emit package-level vars                         |
+| `--date-as`            | `string`   | `string` or `Date` for `time.Time`              |
+| `--int64-as`           | `number`   | `number`, `string`, or `bigint` for 64-bit ints |
+| `--any-as`             | `unknown`  | `unknown` or `any` for `interface{}`            |
+| `--optional-style`     | `question` | `question`, `undefined`, or `null`              |
+| `--export`             | `true`     | Emit `export` keywords                          |
+| `--readonly`           | false      | Mark all fields readonly                        |
+| `--watch`              | false      | Regenerate on file changes                      |
+| `--tag`                | `json`     | Struct tag to use for names                     |
+| `--enum-style`         | `union`    | `union`, `enum`, or `const-object`              |
+| `--order`              | `source`   | `source` or `alphabetical`                      |
+| `--embed-style`        | `flatten`  | `flatten`, `extends`, or `intersection`         |
+| `--field-case`         | `original` | `original`, `lower`, `camel`, `pascal`, `snake` |
+| `--method-only`        | `skip`     | `skip` or `unknown` for method-only interfaces  |
+| `--config`             |            | Explicit path to `go2ts.yaml`                   |
 
 Config file precedence: flag > config > default.
 
@@ -108,4 +108,3 @@ make goldens      # regenerate golden files
 Golden files live in `testdata/<feature>/output.ts.golden`. Run `make goldens` to regenerate after output changes.
 
 TypeScript validity of all goldens is checked in CI via `scripts/check-typescript.sh`.
-# go2ts
